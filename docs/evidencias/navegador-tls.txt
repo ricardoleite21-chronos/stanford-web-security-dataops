@@ -1,0 +1,2 @@
+TLS nativo: certificado local verificado, HSTS ativo, cookie Secure; status 200.
+Chromium real: login, MFA, escopo operador/consulta, solicitação, aprovação, auditoria e logout; zero erros JS.

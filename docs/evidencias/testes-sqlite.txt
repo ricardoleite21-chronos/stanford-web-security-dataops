@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: <workspace>/stanford-v2
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.16.0, cov-7.1.0
+collected 39 items
+
+tests/test_gateway.py .......................................            [100%]
+
+=============================== warnings summary ===============================
+../.stanford-v2-runtime/deps/fastapi/testclient.py:1
+  <workspace>/.stanford-v2-runtime/deps/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+gateway/__init__.py        1      0   100%
+gateway/app.py           202      1    99%   127
+gateway/bootstrap.py      30      1    97%   51
+gateway/config.py         28      2    93%   34-35
+gateway/db.py            143      1    99%   124
+gateway/security.py       37      1    97%   62
+----------------------------------------------------
+TOTAL                    441      6    99%
+Required test coverage of 93% reached. Total coverage: 98.64%
+======================== 39 passed, 1 warning in 5.12s =========================

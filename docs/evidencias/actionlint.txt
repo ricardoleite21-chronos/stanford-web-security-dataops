@@ -1,0 +1,4 @@
+1.7.12
+installed by downloading from release page
+built with go1.26.1 compiler for linux/amd64
+Actionlint: 2 workflows, exit 0

@@ -1,0 +1,229 @@
+{
+  "zap_version": "2.17.1",
+  "mode": "passive, explicit normal requests only",
+  "target": "local disposable HTTPS demo, loopback",
+  "scope": "anonymous, operator, viewer, admin MFA; authenticated GETs, login and logout",
+  "request_count": 36,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/static/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 303
+    },
+    {
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/static/style.css",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "status": 303
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reviews",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/audit",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/audit.csv",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/logout",
+      "status": 303
+    },
+    {
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/static/style.css",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "status": 303
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reviews",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/audit",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/logout",
+      "status": 303
+    },
+    {
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/static/style.css",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "status": 303
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reviews",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/audit",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/logout",
+      "status": 303
+    }
+  ],
+  "pending_records": 0,
+  "alerts_by_risk": {
+    "Informational": 6,
+    "Low": 6
+  },
+  "distinct_findings": 3,
+  "findings": [
+    {
+      "rule_id": "10111",
+      "name": "Authentication Request Identified",
+      "risk": "Informational",
+      "confidence": "High",
+      "instances": 3,
+      "paths": [
+        "/login"
+      ]
+    },
+    {
+      "rule_id": "10112",
+      "name": "Session Management Response Identified",
+      "risk": "Informational",
+      "confidence": "High",
+      "instances": 3,
+      "paths": [
+        "/login"
+      ]
+    },
+    {
+      "rule_id": "10096",
+      "name": "Timestamp Disclosure - Unix",
+      "risk": "Low",
+      "confidence": "Low",
+      "instances": 6,
+      "paths": [
+        "/api/audit",
+        "/api/audit.csv",
+        "/api/session"
+      ]
+    }
+  ]
+}

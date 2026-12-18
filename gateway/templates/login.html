@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Acesso | Secure DataOps Gateway{% endblock %}
+{% block body %}
+<main id="main" class="login-layout">
+<div class="login-intro">
+<div class="brand"><span class="brand-mark">SG</span> Secure DataOps Gateway</div>
+<h1>Controle de acesso.<br>Dados sob proteção.</h1>
+<p>Laboratório local de segurança web e governança de operações de dados.</p>
+<div class="login-features">
+<div><strong>01</strong> Sessões revogáveis e MFA administrativo</div>
+<div><strong>02</strong> Controle de acesso por função e equipe</div>
+<div><strong>03</strong> Revisão humana e trilha de auditoria</div>
+</div>
+<small>Portfólio independente • Referência acadêmica Stanford XCS100</small>
+</div>
+<div class="login-panel">
+<form method="post" action="/login" class="panel">
+<h2>Acessar ambiente</h2><p class="muted">Use as credenciais fictícias geradas pelo bootstrap.</p>
+{% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+<input type="hidden" name="nonce" value="{{ nonce }}">
+<label for="username">Usuário</label><input id="username" name="username" autocomplete="username" required maxlength="48">
+<label for="password">Senha</label><input id="password" type="password" name="password" autocomplete="current-password" required maxlength="128">
+<label for="mfa">Código MFA (administrador)</label><input id="mfa" name="mfa" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 dígitos se aplicável">
+<button class="primary" type="submit">Entrar</button>
+<p class="connection">{% if tls %}HTTPS local • cookies Secure{% else %}HTTP de laboratório • não exponha à rede{% endif %}</p>
+</form>
+</div>
+</main>
+{% endblock %}

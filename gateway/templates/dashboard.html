@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="shell">
+<aside><div class="brand"><span class="brand-mark">SG</span><span>Secure DataOps<br><small>Gateway</small></span></div>
+<nav aria-label="Seções"><a href="#overview">Visão operacional</a><a href="#pipelines">Pipelines</a><a href="#reviews">Solicitações</a>{% if user.role=="admin" %}<a href="#audit">Auditoria</a>{% endif %}</nav>
+<div class="aside-bottom"><span class="dot"></span> Ambiente local fictício</div>
+</aside>
+<main id="main">
+<header class="top"><div><small>SECURITY OPERATIONS / DATAOPS</small><h1>Central de operações</h1></div><div class="identity"><span>{{ user.username }} · {{ user.role }}</span><form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ user.csrf }}"><button type="submit" class="secondary">Sair</button></form></div></header>
+<div class="info-strip"><span><strong>Escopo:</strong> {{ user.team if user.role!="admin" else "todas as equipes" }}</span><span>{% if tls %}TLS ativo • cookies Secure{% else %}HTTP local • não expor{% endif %}</span><span>Dados sintéticos • nenhuma execução real</span></div>
+<section id="overview" aria-label="Indicadores" class="metrics">
+<div class="metric"><span>Pipelines</span><strong>{{ metrics.total }}</strong><small>No seu escopo</small></div>
+<div class="metric"><span>Sucesso</span><strong class="good">{{ metrics.success }}</strong><small>Último status simulado</small></div>
+<div class="metric"><span>Com atenção</span><strong class="warn">{{ metrics.issues }}</strong><small>Falhas ou atrasos fictícios</small></div>
+<div class="metric"><span>Revisões abertas</span><strong>{{ metrics.open }}</strong><small>Ações não executadas</small></div>
+</section>
+<section class="panel chart"><div class="section-heading"><div><h2>Saúde por equipe</h2><p class="muted">Pipelines concluídos com sucesso no cenário fictício</p></div><span class="legend"><i></i> Sucesso</span></div>
+{% for team in teams %}<div class="bar"><span>{{ team.name }}</span><progress value="{{ team.ok }}" max="{{ team.total }}" aria-label="Sucessos em {{ team.name }}"></progress><strong>{{ team.ok }}/{{ team.total }}</strong></div>{% endfor %}
+</section>
+<section id="pipelines" class="panel"><div class="section-heading"><div><h2>Pipelines</h2><p class="muted">Ações limitadas à função e ao escopo autorizado.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Pipeline</th><th>Equipe</th><th>Status</th><th>Duração / SLA</th><th>Ação</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><strong>{{ r.name }}</strong><small>#{{ r.id }}</small></td><td>{{ r.team }}</td><td><span class="status {{ r.state|lower }}">{{ r.state }}</span></td><td>{{ r.duration_min }} / {{ r.sla_min }} min</td><td>{% if user.role in ["admin","operator"] and r.id not in review_ids %}<form method="post" action="/reviews/{{ r.id }}"><input type="hidden" name="csrf" value="{{ user.csrf }}"><button class="secondary small" type="submit">Solicitar revisão</button></form>{% elif r.id in review_ids %}<span class="muted">Registrada</span>{% else %}<span class="muted">Somente leitura</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section id="reviews" class="panel"><div class="section-heading"><div><h2>Solicitações de revisão</h2><p class="muted">A aprovação é um registro humano; não dispara pipeline.</p></div></div>
+{% if reviews %}<div class="table-wrap"><table><thead><tr><th>Pipeline</th><th>Solicitante</th><th>Situação</th><th>Decisão</th></tr></thead><tbody>{% for r in reviews %}<tr><td>{{ r.job_name }}</td><td>{{ r.requested_by }}</td><td><span class="status {{ r.state|lower }}">{{ r.state }}</span></td><td>{% if user.role=="admin" and r.state=="OPEN" %}<form method="post" action="/reviews/{{ r.id }}/resolve" class="actions"><input type="hidden" name="csrf" value="{{ user.csrf }}"><button class="primary small" name="decision" value="APPROVED">Aprovar</button><button class="secondary small" name="decision" value="REJECTED">Recusar</button></form>{% else %}<span class="muted">{{ r.resolved_by or "Aguardando" }}</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">Nenhuma solicitação registrada.</p>{% endif %}</section>
+{% if user.role=="admin" %}<section id="audit" class="panel"><div class="section-heading"><div><h2>Eventos de segurança</h2><p class="muted">Últimos 15 eventos internos; sem senhas, tokens ou dados reais.</p></div><a class="secondary" href="/api/audit.csv">Exportar CSV</a></div>
+<div class="table-wrap"><table><thead><tr><th>Horário UTC</th><th>Evento</th><th>Ator</th><th>Resultado</th><th>Recurso</th></tr></thead><tbody>{% for e in audits %}<tr><td>{{ e.ts|utc }}</td><td>{{ e.event }}</td><td>{{ e.actor }}</td><td><span class="status {{ e.result }}">{{ e.result }}</span></td><td>{{ e.resource }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+<footer>Laboratório autoral • Ricardo Oliveira Junqueira Leite • v2.0.0</footer>
+</main></div>
+{% endblock %}
