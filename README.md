@@ -7,11 +7,12 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%20validado-4169E1?logo=postgresql&logoColor=white)](docs/validacao.md)
 [![SQLite](https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
 [![OWASP](https://img.shields.io/badge/OWASP-Top%2010%3A2025-202A44?logo=owasp&logoColor=white)](docs/controles.md)
-[![Pytest](https://img.shields.io/badge/Testes%20locais-39%20%2B%2039-238636)](docs/validacao.md)
-[![Coverage](https://img.shields.io/badge/Cobertura-98.6%25-238636)](docs/validacao.md)
+[![Pytest](https://img.shields.io/badge/Testes%20locais-44%2F44-238636)](docs/validacao.md)
+[![Coverage](https://img.shields.io/badge/Cobertura-100%25-238636)](docs/validacao.md)
 [![ZAP](https://img.shields.io/badge/ZAP%202.17.1-passivo%20validado-238636)](docs/zap.md)
 [![Compose](https://img.shields.io/badge/Compose-config%20validada-2496ED?logo=docker&logoColor=white)](docs/validacao.md)
-[![Workflows](https://img.shields.io/badge/Actions-lint%20validado-2088FF?logo=githubactions&logoColor=white)](docs/validacao.md)
+[![CI](https://github.com/ricardoleite21-chronos/stanford-web-security-dataops/actions/workflows/ci.yml/badge.svg)](https://github.com/ricardoleite21-chronos/stanford-web-security-dataops/actions/workflows/ci.yml)
+[![Compose e ZAP](https://github.com/ricardoleite21-chronos/stanford-web-security-dataops/actions/workflows/extended.yml/badge.svg)](https://github.com/ricardoleite21-chronos/stanford-web-security-dataops/actions/workflows/extended.yml)
 [![MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue)](LICENSE)
 
 Laboratório **autoral, independente e local** de Ricardo Oliveira Junqueira Leite para demonstrar práticas defensivas de AppSec e DevSecOps em um cenário fictício de DataOps. O sistema não acessa pipelines, credenciais ou ambientes de empresas reais. Solicitações e aprovações são registros internos, nunca disparam jobs.
@@ -119,13 +120,21 @@ Capturas reais da sessão de teste em Chromium da versão 1.0, com TLS local e b
 python -m pip install -r requirements-dev.txt
 python -m ruff check .
 python -m bandit -r gateway
-python -m pytest --cov=gateway --cov-report=term-missing
-python -m pip_audit -r requirements.txt
+python -m pytest --cov=gateway --cov-report=term-missing --cov-fail-under=100
+python -m pip_audit --local
 ```
 
 [Relatório de validação](docs/validacao.md) · [Modelo STRIDE](docs/ameacas.md).
 
-### Validação v2.0
+### Revalidação em 30/12/2026
+
+- **44/44 testes locais**, incluindo cinco regressões; **441/441 instruções Python de `gateway/` cobertas (100%)**.
+- Ruff e Bandit sem ocorrências; pip-audit sem vulnerabilidades conhecidas no ambiente testado.
+- ZAP passivo nativo: 36 requisições HTTPS em loopback, zero alertas altos/médios, seis baixos e sete informativos (mantidos para análise).
+- Modelo Docker Compose validado; a execução nativa de containers e do PostgreSQL é verificada nos workflows hospedados.
+- Workflows restaurados com ações Node.js 24; consulte os badges do CI para o estado atual.
+
+### Validação histórica v2.0
 
 | Item | Resultado verificável |
 |---|---|
@@ -136,7 +145,7 @@ python -m pip_audit -r requirements.txt
 
 [Análise dos alertas e reprodução](docs/zap.md) · [Workflow de containers e ZAP](.github/workflows/extended.yml) · [Relatório de validação](docs/validacao.md).
 
-As verificações não equivalem a pentest ou certificação OWASP. Após publicar, confira a aba Actions: os dois workflows são disparados por push/pull request ou manualmente. O workflow adicional realiza o smoke test Docker e gera o relatório passivo sanitizado do ZAP.
+As verificações não equivalem a pentest ou certificação OWASP. Consulte a aba Actions: os dois workflows são disparados por push/pull request ou manualmente. O workflow adicional realiza o smoke test Docker e gera o relatório passivo sanitizado do ZAP.
 
 ## Estrutura
 

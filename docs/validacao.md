@@ -26,3 +26,18 @@ O ensaio PostgreSQL usou o servidor nativo 16.2 com banco descartável em loopba
 - A análise de dependências corresponde ao instante da execução; novos avisos podem surgir. Repita o audit antes de uso.
 - Não houve pentest, auditoria de produção, teste de carga, publicação externa ou homologação institucional. O laboratório não realiza ações reais em pipelines.
 - A documentação da turma histórica de Stanford não foi recuperada em sua totalidade; as referências usadas são identificadas em [trilha](trilha.md).
+
+
+## Revalidação — 30/12/2026
+
+| Verificação | Resultado local |
+|---|---|
+| SQLite e Python 3.12.16 | 44/44 testes aprovados, sem avisos do pytest |
+| Cobertura de instruções (gateway/) | 441/441, 100%; limiar obrigatório de 100% |
+| Ruff e Bandit | 0 ocorrências |
+| pip check / pip-audit | Dependências consistentes; nenhuma vulnerabilidade conhecida retornada |
+| ZAP 2.17.1 nativo (passivo, loopback HTTPS) | 36 requisições, fila 0; 0 alto/médio, 6 baixo, 7 informativos, 3 regras distintas |
+| Docker Compose v2.40.3 | Modelo validado, código 0; daemon não disponível no ensaio local |
+| actionlint 1.7.12 | Dois workflows válidos, ações migradas para Node.js 24 |
+
+Cinco testes de regressão verificam a preservação de sessão e chave, rejeição de dialeto inválido e de código TOTP incorreto, e execução do entry point de bootstrap. O adaptador httpx2 elimina a depreciação de TestClient, preservando httpx para o ensaio ZAP. A cobertura corresponde a gateway/, não a todos os scripts nem a cobertura de ramificações. Os resultados hospedados, inclusive PostgreSQL e Docker, podem ser conferidos na [aba Actions](https://github.com/ricardoleite21-chronos/stanford-web-security-dataops/actions).

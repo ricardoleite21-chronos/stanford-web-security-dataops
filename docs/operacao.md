@@ -37,7 +37,7 @@ O script cria dados, credenciais, chave e servidor descartáveis exclusivamente 
 
 ## GitHub Actions
 
-Após publicar o repositório, abra **Actions**. Os workflows `Defensive security checks` e `Container smoke and ZAP passive scan` executam em push, pull request e também sob disparo manual. A etapa Compose inicia PostgreSQL e a aplicação, testa saúde e recusa de acesso anônimo; a etapa ZAP guarda relatório sanitizado e falha se o scan detectar risco alto ou médio. A execução hospedada ainda não foi observada; os dois YAML passaram no actionlint local.
+Abra **Actions** para conferir o estado atual. Os workflows `Defensive security checks` e `Container smoke and ZAP passive scan` executam em push, pull request e também sob disparo manual. A etapa Compose inicia PostgreSQL e a aplicação, testa saúde e recusa de acesso anônimo; a etapa ZAP guarda relatório sanitizado e falha se o scan detectar risco alto ou médio. Os dois YAML foram revalidados pelo actionlint local; os resultados hospedados estão na aba Actions.
 
 ## Retenção
 

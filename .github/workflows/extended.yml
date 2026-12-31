@@ -1,0 +1,67 @@
+name: Container smoke and ZAP passive scan
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Generate ephemeral config
+        run: python3 tools/configure_compose.py
+      - name: Validate Compose model
+        run: docker compose config --quiet
+      - name: Start native containers
+        run: |
+          docker compose up -d --wait db
+          docker compose build gateway
+          docker compose run --rm gateway python -m gateway.bootstrap demo >/dev/null
+          docker compose up -d gateway
+      - name: Verify startup and unauthenticated access denial
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/health > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:8000/health
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8000/api/jobs)" = 401
+          curl --fail --silent http://127.0.0.1:8000/login > /dev/null
+      - name: Remove disposable CI containers
+        if: always()
+        run: docker compose down -v --remove-orphans
+  zap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Download pinned ZAP release
+        run: |
+          curl --fail --location --show-error --silent https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_Linux.tar.gz -o "${RUNNER_TEMP}/zap.tar.gz"
+          echo "422ef5424c291a6ed7154894e83df3f4e6fbad511465c0ceaf0fc47b0eb24a58  ${RUNNER_TEMP}/zap.tar.gz" | sha256sum --check -
+          tar -xzf "${RUNNER_TEMP}/zap.tar.gz" -C "${RUNNER_TEMP}"
+      - name: Scan disposable HTTPS demo
+        run: |
+          python -m tools.zap_passive --zap "${RUNNER_TEMP}/ZAP_2.17.1/zap.sh" --output zap-report.json
+      - name: Preserve sanitized report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: zap-passive-report
+          path: zap-report.json
+          if-no-files-found: warn
+      - name: Fail on high or medium findings
+        run: python -c "import json; a=json.load(open('zap-report.json'))['alerts_by_risk']; assert not a.get('High') and not a.get('Medium'), a"
