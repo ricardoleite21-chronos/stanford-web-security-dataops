@@ -7,3 +7,7 @@ coverage==7.18.1
 ruff==0.17.8
 bandit==1.9.4
 pip-audit==2.10.1
+
+# Reprodutibilidade da auditoria: ferramentas instaladas no runner.
+pip==26.3.1
+setuptools==84.1.0
